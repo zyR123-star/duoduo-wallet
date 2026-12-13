@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>修复多多钱包缓存</title>
+  <style>
+    body{margin:0;display:grid;min-height:100vh;place-items:center;padding:24px;background:#fff3e6;color:#362638;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    main{width:min(100%,360px);padding:24px;border:1px solid #e8cdb8;border-radius:18px;background:#fffaf4;text-align:center;box-shadow:0 14px 40px rgba(92,44,18,.12)}
+    h1{margin:0 0 8px;font-size:20px} p{margin:0 0 18px;color:#7d687d;font-size:13px}
+    a{display:block;padding:12px;border-radius:12px;background:#b84b1b;color:#fff;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>正在修复页面缓存</h1>
+    <p>只清理旧页面和 Service Worker，不会删除账单数据。</p>
+    <a id="retry" href="./">重新打开多多钱包</a>
+  </main>
+  <script>
+    (async () => {
+      const retry = document.getElementById("retry");
+      try {
+        if ("serviceWorker" in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations
+            .filter((item) => item.scope.includes("/duoduo-wallet/") || location.hostname === "127.0.0.1")
+            .map((item) => item.unregister()));
+        }
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter((key) => key.startsWith("duoduo-wallet")).map((key) => caches.delete(key)));
+        }
+        location.replace(`./?repaired=${Date.now()}`);
+      } catch (error) {
+        retry.textContent = "自动修复失败，点击重新打开";
+        retry.href = `./?repaired=${Date.now()}`;
+      }
+    })();
+  </script>
+</body>
+</html>
