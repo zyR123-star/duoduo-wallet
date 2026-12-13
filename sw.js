@@ -1,12 +1,12 @@
 /* 改动页面文件后同步提升 CACHE 版本，联网时会优先取新版本。 */
-const CACHE = "duoduo-wallet-v23";
+const CACHE = "duoduo-wallet-v24";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=1.4.2",
-  "./app.js?v=1.4.2",
-  "./config.js?v=1.4.2",
-  "./cloud.js?v=1.4.2",
+  "./styles.css?v=1.4.3",
+  "./app.js?v=1.4.3",
+  "./config.js?v=1.4.3",
+  "./cloud.js?v=1.4.3",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-180.png",
